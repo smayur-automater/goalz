@@ -1,0 +1,268 @@
+<title>Goalz Design Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+/>
+<style>
+  /* Layout: a quiet header and control strip, then a row of phone frames that wraps to one column. */
+  :root {
+    --bg: #eef3f2;
+    --surface: #ffffff;
+    --ink: #13201e;
+    --muted: #4a5b58;
+    --line: #d3dddb;
+    --accent: #0f766e;
+    --accent-soft: #d5f5ef;
+    --on-accent: #ffffff;
+    --frame: #13201e;
+    --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg: #071010;
+      --surface: #101c1b;
+      --ink: #eaf2f1;
+      --muted: #a6b8b5;
+      --line: #263a38;
+      --accent: #2dd4bf;
+      --accent-soft: #123f3b;
+      --on-accent: #04201e;
+      --frame: #2a3d3b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme='dark'] {
+    --bg: #071010;
+    --surface: #101c1b;
+    --ink: #eaf2f1;
+    --muted: #a6b8b5;
+    --line: #263a38;
+    --accent: #2dd4bf;
+    --accent-soft: #123f3b;
+    --on-accent: #04201e;
+    --frame: #2a3d3b;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-block: 28px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 24px;
+  }
+  header {
+    display: grid;
+    gap: 6px;
+    max-width: 70ch;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: flex-end;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .seg {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .seg legend {
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .seg-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .seg label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+  .seg label.on {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .seg input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .seg label:has(input:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  #preview-root {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+  }
+  .screens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .phone {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    width: 380px;
+    max-width: 100%;
+  }
+  .phone figcaption {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+  }
+  .phone-body {
+    height: 760px;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 10px solid var(--frame);
+    border-radius: 40px;
+    box-shadow: 0 18px 40px rgba(10, 30, 28, 0.18);
+  }
+  .phone-body > div {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .notes {
+    display: grid;
+    gap: 8px;
+    max-width: 70ch;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .notes strong {
+    color: var(--ink);
+  }
+  .notes ul {
+    margin: 0;
+    padding-inline-start: 20px;
+    display: grid;
+    gap: 4px;
+  }
+  .notes a {
+    color: var(--accent);
+  }
+
+  .loading {
+    color: var(--muted);
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  @media (max-width: 440px) {
+    .phone-body {
+      border-width: 6px;
+      border-radius: 28px;
+      height: 680px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Goalz · Milestone 1 UI kit</span>
+    <h1>Set it. Track it. Grow it.</h1>
+    <p>
+      Three screens and a logging sheet, built from the real Goalz components with sample data. Tap
+      a habit to log it, tap “Log it” on a goal, and switch the age mode to see text, buttons and
+      spacing change.
+    </p>
+  </header>
+
+  <div id="preview-root">
+    <p class="loading">Loading the preview…</p>
+  </div>
+
+  <section class="notes" aria-label="About this preview">
+    <p>
+      <strong>What this is.</strong> A design preview, not the app. The components, colours, type
+      and accessibility behaviour are the real ones from the repository. The screens and data are
+      examples. The full app screens come in Milestone 3.
+    </p>
+    <ul>
+      <li>
+        <strong>Simple (Senior)</strong> mode: 20px body text, 56pt buttons, a hyperlegible
+        typeface, high contrast and text labels on icons.
+      </li>
+      <li>
+        <strong>Working</strong> mode: tighter spacing, so more fits on one screen; tap targets stay
+        at 44pt.
+      </li>
+      <li>
+        <strong>Right to left</strong> uses a test language that mirrors the layout, ready for
+        Arabic and Hebrew.
+      </li>
+      <li>Progress always shows a number or a check mark, never colour alone.</li>
+    </ul>
+  </section>
+</div>
+
+<script src="preview.js"></script>

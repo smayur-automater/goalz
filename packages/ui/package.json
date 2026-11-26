@@ -14,7 +14,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --quiet",
     "build": "storybook build --quiet",
-    "a11y": "node scripts/a11y-audit.mjs"
+    "a11y": "node scripts/a11y-audit.mjs",
+    "build-preview": "vite build --config vite.preview.config.ts"
   },
   "dependencies": {
     "@goalz/i18n": "workspace:*",
